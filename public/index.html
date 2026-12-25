@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Manager API</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <div class="header__inner">
+                <div class="logo">
+                    <span class="logo__icon">💳</span>
+                    <span class="logo__text">Card<strong>Manager</strong></span>
+                </div>
+                <nav class="nav">
+                    <a href="#cards" class="nav__link">Kartlar</a>
+                    <a href="#api" class="nav__link">API</a>
+                    <a href="https://github.com" target="_blank" class="btn btn--outline">GitHub</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <p class="hero__badge">REST API + Node.js + Express</p>
+            <h1 class="hero__title">Card Management<br /><span class="gradient-text">API Dashboard</span></h1>
+            <p class="hero__sub">Kart məlumatlarını idarə etmək üçün tam CRUD əməliyyatları ilə hazırlanmış RESTful API.</p>
+            <div class="hero__actions">
+                <a href="#cards" class="btn btn--primary">Kartlara bax</a>
+                <a href="#api" class="btn btn--ghost">API Docs</a>
+            </div>
+            <div class="hero__stats">
+                <div class="stat"><span class="stat__num" id="stat-count">5</span><span class="stat__label">Kart</span></div>
+                <div class="stat__divider"></div>
+                <div class="stat"><span class="stat__num">4</span><span class="stat__label">Endpoint</span></div>
+                <div class="stat__divider"></div>
+                <div class="stat"><span class="stat__num">REST</span><span class="stat__label">Arxitektura</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDS SECTION -->
+    <section class="section" id="cards">
+        <div class="container">
+            <div class="section__head">
+                <h2 class="section__title">Kartlar</h2>
+                <button class="btn btn--primary" id="btn-add">+ Yeni kart</button>
+            </div>
+
+            <!-- ADD FORM -->
+            <div class="form-card hidden" id="add-form">
+                <h3 class="form-card__title">Yeni kart əlavə et</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Kart sahibi</label>
+                        <input type="text" id="f-holder" placeholder="Ad Soyad" />
+                    </div>
+                    <div class="form-group">
+                        <label>Kart nömrəsi</label>
+                        <input type="text" id="f-number" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" />
+                    </div>
+                    <div class="form-group">
+                        <label>Kart növü</label>
+                        <select id="f-type">
+                            <option value="Visa">Visa</option>
+                            <option value="Mastercard">Mastercard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Balans (₼)</label>
+                        <input type="number" id="f-balance" placeholder="0.00" min="0" />
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn--primary" id="btn-submit">Əlavə et</button>
+                    <button class="btn btn--ghost" id="btn-cancel">Ləğv et</button>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="cards-grid">
+                <!-- JS ilə doldurulacaq -->
+            </div>
+        </div>
+    </section>
+
+    <!-- API DOCS SECTION -->
+    <section class="section section--dark" id="api">
+        <div class="container">
+            <div class="section__head">
+                <h2 class="section__title">API Endpoints</h2>
+                <span class="badge">Base URL: /api</span>
+            </div>
+            <div class="endpoints">
+                <div class="endpoint endpoint--get">
+                    <span class="endpoint__method">GET</span>
+                    <span class="endpoint__path">/api/cards</span>
+                    <span class="endpoint__desc">Bütün kartları qaytar</span>
+                </div>
+                <div class="endpoint endpoint--get">
+                    <span class="endpoint__method">GET</span>
+                    <span class="endpoint__path">/api/cards/:id</span>
+                    <span class="endpoint__desc">ID-yə görə tək kart</span>
+                </div>
+                <div class="endpoint endpoint--post">
+                    <span class="endpoint__method">POST</span>
+                    <span class="endpoint__path">/api/cards</span>
+                    <span class="endpoint__desc">Yeni kart əlavə et</span>
+                </div>
+                <div class="endpoint endpoint--put">
+                    <span class="endpoint__method">PUT</span>
+                    <span class="endpoint__path">/api/cards/:id</span>
+                    <span class="endpoint__desc">Kartı yenilə</span>
+                </div>
+                <div class="endpoint endpoint--delete">
+                    <span class="endpoint__method">DELETE</span>
+                    <span class="endpoint__path">/api/cards/:id</span>
+                    <span class="endpoint__desc">Kartı sil</span>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <div class="code-block__header">
+                    <span>Nümunə cavab — GET /api/cards/1</span>
+                    <button class="copy-btn" onclick="copyCode()">Kopyala</button>
+                </div>
+                <pre id="code-example">{
+  "success": true,
+  "data": {
+    "id": 1,
+    "holder": "Ayxan Məmmədov",
+    "number": "1111-2222-3333-4444",
+    "type": "Visa",
+    "balance": 1250.00
+  }
+}</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>Built with <span style="color:#6366f1">Node.js</span> &amp; <span style="color:#6366f1">Express</span> · Portfolio Project</p>
+        </div>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
